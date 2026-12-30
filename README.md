@@ -11,7 +11,8 @@
 ```text
 agentic-kit/
 ├── rules/
-│   └── diagram-aesthetics.md          # 技术架构与科研配图个人审美红线（6 条硬性护栏）
+│   ├── diagram-aesthetics.md          # 技术架构与科研配图个人审美红线（6 条硬性护栏）
+│   └── tech-spec-writing.md           # 技术方案与架构文档写作红线（Overview 分层 + 单请求贯穿 + 证据边界）
 └── skills/
     └── diagram-design/                # 全局唯一技术、科研与商业图表精绘技能 (v3.0)
         ├── SKILL.md                   # 统一路由入口 + 6 条强制 SVG 正交连线契约
@@ -45,6 +46,12 @@ agentic-kit/
 3. **真实血缘与平实术语**：不同时效/职责链路分轨一对一连接（拒绝虚假全贯通总线）；优先采用平实对仗术语（如用“配置管控”替代生硬的“控制面”）。
 4. **交付前 `2x` Retina 高清渲染目视终检**。
 
+### 3. `rules/tech-spec-writing.md`（技术方案与架构文档写作红线）
+固化技术方案、RFC 与研究综述的写作契约：
+1. **主张先行与 Overview/Detail 分层**：开篇直奔核心矛盾与顶层架构主张，全局 Overview 只讲一等公民模块与跨区主链路，细节下沉子模块详设。
+2. **一图建坐标系 + 一条真实请求贯穿**：图文术语严格一致，用 1 个端到端真实案例（触发 → 输入 → 判断 → 输出 → 下游消费）走通机制。
+3. **模块职责与故障隔离表 + 严分「已验证事实 / 本期设计 / 待补证假设」**。
+
 ---
 
 ## 快速安装
@@ -58,9 +65,9 @@ git clone https://github.com/CarlCao17/agentic-kit.git
 mkdir -p ~/.agents/skills
 cp -R agentic-kit/skills/diagram-design ~/.agents/skills/diagram-design
 
-# 2. （可选）安装 Antigravity 全局图表审美规则
+# 2. （可选）安装 Antigravity 全局审美与技术方案写作规则
 mkdir -p ~/.gemini/config/rules
-cp agentic-kit/rules/diagram-aesthetics.md ~/.gemini/config/rules/diagram-aesthetics.md
+cp agentic-kit/rules/*.md ~/.gemini/config/rules/
 ```
 
 ### 方式二：通过 `skills` CLI 一键安装
